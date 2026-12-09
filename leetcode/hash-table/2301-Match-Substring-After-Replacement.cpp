@@ -1,7 +1,6 @@
 class Solution {
 public:
-    bool matchReplacement(string s, string sub,
-                          vector<vector<char>>& mappings) {
+    bool matchReplacement(string s, string sub, vector<vector<char>>& mappings) {
         int n = s.size();
         int m = sub.size();
 
