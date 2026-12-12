@@ -1,29 +1,29 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        std::sort(nums.begin(), nums.end());
+        sort(nums.begin(), nums.end());
+
         int i = 0;
         int j = nums.size() - 1;
-        long long ans = 1LL;
-        int k = 2;
+        vector<long long> nums_selected;
 
-        while (k > 0) {
-            if (std::abs(nums[i]) < std::abs(nums[j])) {
-                ans *= nums[j];
-                j--;
-            } else {
-                ans *= nums[i];
+        while (i <= j) {
+            if (abs(nums[i]) > abs(nums[j])) {
+                nums_selected.push_back(nums[i]);
                 i++;
+            } else {
+                nums_selected.push_back(nums[j]);
+                j--;
             }
-            k--;
+            if (nums_selected.size() == 3) {
+                break;
+            }
         }
 
-        if (ans < 0) {
-            ans *= (-100000);
-        } else {
-            ans *= 100000;
+        if (nums_selected[1] == 0 && nums_selected[2] == 0) {
+            return 0;
         }
 
-        return ans;
+        return abs(nums_selected[0] * nums_selected[1] * 100000LL);
     }
 };
