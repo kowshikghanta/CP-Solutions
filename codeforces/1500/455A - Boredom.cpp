@@ -1,49 +1,52 @@
 #include <bits/stdc++.h>
+
 using namespace std;
+using ll = long long;
+using vi = vector<int>;
+using vll = vector<ll>;
+using vvi = vector<vector<int>>;
+using vvll = vector<vector<ll>>;
+using pii = pair<int, int>;
+using pll = pair<ll, ll>;
 
-long long recursion(long long idx, vector<long long>& frequency, vector<long long>& dp, long long n) {
-    if (idx > n) {
-        return 0;
-    }
-
-    if (dp[idx] != -1) {
-        return dp[idx];
-    }
-
-    long long pick = frequency[idx] * idx + recursion(idx + 2, frequency, dp, n);
-    long long nopick = recursion(idx + 1, frequency, dp, n);
-
-    return dp[idx] = max(pick, nopick);
-}
+#define pb push_back
+#define all(a) a.begin(), a.end()
+#define sz(a) (ll)a.size()
+#define f(i, a, b) for (ll i = a; i < b; i++)
+#define rf(i, a, b) for (ll i = a; i >= b; i--)
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    long long n;
-    cin >> n;
+    ll t = 1;
 
-    long long maximum = 0;
-    vector<long long> nums;
+    while (t-- != 0) {
+        ll n;
+        cin >> n;
+        unordered_map<ll, ll> frequency;
+        ll maximum = -1;
 
-    for (long long i = 0; i < n; i++) {
-        long long temp;
-        cin >> temp;
-        nums.push_back(temp);
-        maximum = max(temp, maximum);
+        for (int i = 0; i < n; i++) {
+            ll temp;
+            cin >> temp;
+            frequency[temp]++;
+            maximum = max(maximum, temp);
+        }
+
+        ll prev1 = 0;
+        ll prev2 = frequency[1];
+        ll ans = frequency[1];
+
+        for (int i = 2; i <= maximum; i++) {
+            ans = max(frequency[i] * i + prev1, prev2);
+            prev1 = prev2;
+            prev2 = ans;
+        }
+
+        cout << ans << endl;
+
     }
-
-    vector<long long> frequency(maximum + 1, 0);
-
-    for (long long i : nums) {
-        frequency[i]++;
-    }
-
-    vector<long long> dp(maximum + 1, -1);
-
-    long long ans = recursion(1, frequency, dp, maximum);
-
-    cout << ans;
-
+    
     return 0;
 }
