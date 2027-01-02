@@ -8,7 +8,7 @@ Codeforces, LeetCode, CSES, CodeChef &amp; GeeksforGeeks solutions, organized cl
 
 Synced automatically by SolveBase.
 
-**Total solved: 317**
+**Total solved: 318**
 
 ## Codeforces
 
@@ -30,7 +30,7 @@ Solutions by [starplatinum73](https://codeforces.com/profile/starplatinum73), or
 
 Solutions organized by primary topic folder.
 
-**Solved: 284**
+**Solved: 285**
 
 | Topic | Solved |
 | --- | --- |
@@ -42,7 +42,7 @@ Solutions organized by primary topic folder.
 | [database](./leetcode/database) | 14 |
 | [dynamic-programming](./leetcode/dynamic-programming) | 41 |
 | [graph](./leetcode/graph) | 6 |
-| [hash-table](./leetcode/hash-table) | 31 |
+| [hash-table](./leetcode/hash-table) | 32 |
 | [heap-priority-queue](./leetcode/heap-priority-queue) | 12 |
 | [linked-list](./leetcode/linked-list) | 4 |
 | [math](./leetcode/math) | 18 |
@@ -89,5 +89,5 @@ Solutions organized by difficulty level.
 | — | 0 |
 
 
-_Last updated: 2027-01-01_
+_Last updated: 2027-01-02_
 <!-- /cf-sync -->
